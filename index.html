@@ -806,4 +806,649 @@
           <div class="score-box">
             <span class="raw-line" id="etb-raw-fleet">75 pts</span>
             <span class="wtd-line" id="etb-wtd-fleet">7.5 / 10 wtd</span>
-   
+          </div>
+        </div>
+
+        <div class="metric-row">
+          <div class="metric-input-col">
+            <label for="etb-referral">4. Referral Behavior <span class="weight-tag">10%</span></label>
+            <select id="etb-referral">
+              <option value="100">&ge; 2 Converted Regular Referrals</option>
+              <option value="70">1 Converted Regular Referral</option>
+              <option value="40" selected>Leads Referred (Pending Conversion)</option>
+              <option value="0">No Referrals</option>
+            </select>
+          </div>
+          <div class="score-box">
+            <span class="raw-line" id="etb-raw-referral">40 pts</span>
+            <span class="wtd-line" id="etb-wtd-referral">4.0 / 10 wtd</span>
+          </div>
+        </div>
+
+        <div class="exposure-section">
+          <div class="input-box">
+            <label for="etb-pastloan">Highest Past Loan (&#8377; Lakhs)</label>
+            <input type="number" id="etb-pastloan" min="1" max="100" step="0.5" value="12">
+          </div>
+
+          <div class="knockout-panel">
+            <div class="knockout-title">Hard Knock-Out Triggers (Overrides Score &rarr; &#8377;0 Limit)</div>
+            <div class="knockout-grid">
+              <label class="knockout-item"><input type="checkbox" id="etb-ko-sufd"><span>SUFD (Suit-Filed / Default)</span></label>
+              <label class="knockout-item"><input type="checkbox" id="etb-ko-writeoff"><span>Write-off</span></label>
+              <label class="knockout-item"><input type="checkbox" id="etb-ko-resold"><span>Resold (Repossessed &amp; Sold)</span></label>
+              <label class="knockout-item"><input type="checkbox" id="etb-ko-npa365"><span>NPA &gt; 365 Days</span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: ETB Output -->
+      <div class="card">
+        <div class="card-title">
+          <span>2. ETB Rating Output &amp; Limit</span>
+        </div>
+
+        <div class="gauge-container">
+          <svg class="gauge-svg" viewBox="0 0 220 125">
+            <path d="M 20 110 A 90 90 0 0 1 200 110" fill="none" stroke="#e2e8f0" stroke-width="18" stroke-linecap="round"/>
+            <path id="etb-gauge-arc" d="M 20 110 A 90 90 0 0 1 200 110" fill="none" stroke="#16a34a" stroke-width="18" stroke-linecap="round" stroke-dasharray="282.74" stroke-dashoffset="52.31"/>
+          </svg>
+          <div class="gauge-score-text">
+            <div class="score-big" id="etb-out-score">81.5</div>
+            <div class="score-sub">OUT OF 100</div>
+          </div>
+        </div>
+
+        <div class="tier-banner tier-green" id="etb-out-tier-banner">Tier AA &mdash; Moderate-Low Risk</div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Pre-Approved Limit</div>
+            <div class="kpi-val" id="etb-out-limit">&#8377;15.0 L</div>
+            <div class="kpi-note" id="etb-out-limit-rule">125% of &#8377;12.0 L (Cap: &#8377;35 L)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Indicative LTV Cap</div>
+            <div class="kpi-val" id="etb-out-ltv">80%</div>
+            <div class="kpi-note" id="etb-out-route">Simplified KYC / Pre-Approved</div>
+          </div>
+        </div>
+
+        <div class="card-title" style="font-size:0.9rem; margin-bottom:10px;">
+          <span>Weighted Score Breakdown (7 Parameters)</span>
+        </div>
+
+        <div class="bar-row"><div class="bar-meta"><span>Relationship Vintage (Max 10)</span><span id="etb-bar-txt-vintage">10.0 / 10</span></div><div class="bar-track"><div class="bar-fill" id="etb-bar-vintage" style="width:100%;"></div></div></div>
+        <div class="bar-row"><div class="bar-meta"><span>Closed &amp; Active Contracts (Max 10)</span><span id="etb-bar-txt-contracts">7.5 / 10</span></div><div class="bar-track"><div class="bar-fill" id="etb-bar-contracts" style="width:75%;"></div></div></div>
+        <div class="bar-row"><div class="bar-meta"><span>CLTV (Max 20)</span><span id="etb-bar-txt-cltv">15.0 / 20</span></div><div class="bar-track"><div class="bar-fill" id="etb-bar-cltv" style="width:75%;"></div></div></div>
+        <div class="bar-row"><div class="bar-meta"><span>Repayment Behavior (Max 30)</span><span id="etb-bar-txt-repayment">30.0 / 30</span></div><div class="bar-track"><div class="bar-fill" id="etb-bar-repayment" style="width:100%;"></div></div></div>
+        <div class="bar-row"><div class="bar-meta"><span>Customer Profile &mdash; Bureau/KYC (Max 10)</span><span id="etb-bar-txt-profile">7.5 / 10</span></div><div class="bar-track"><div class="bar-fill" id="etb-bar-profile" style="width:75%;"></div></div></div>
+        <div class="bar-row"><div class="bar-meta"><span>Fleet Size &amp; Asset Mix (Max 10)</span><span id="etb-bar-txt-fleet">7.5 / 10</span></div><div class="bar-track"><div class="bar-fill" id="etb-bar-fleet" style="width:75%;"></div></div></div>
+        <div class="bar-row"><div class="bar-meta"><span>Referral Behavior (Max 10)</span><span id="etb-bar-txt-referral">4.0 / 10</span></div><div class="bar-track"><div class="bar-fill" id="etb-bar-referral" style="width:40%;"></div></div></div>
+
+        <div class="remarks-box" id="etb-out-remarks">
+          <strong>Automated Underwriting Remark:</strong> Eligible for standard pre-approval up to &#8377;15.0 Lakhs with simplified KYC refresh.
+        </div>
+
+        <div class="tier-policy-section">
+          <div class="tier-policy-header">
+            <span>ETB Tiering Policy &amp; Limit Eligibility</span>
+            <small>Auto-highlighted</small>
+          </div>
+          <div class="spectrum-wrap">
+            <div class="spectrum-bar">
+              <div class="seg-below"></div><div class="seg-a"></div><div class="seg-aa"></div><div class="seg-aaa"></div>
+            </div>
+            <div class="spectrum-marker" id="etb-spectrum-marker" style="left:81.5%;"></div>
+            <div class="spectrum-labels"><span>0</span><span>55 (A)</span><span>70 (AA)</span><span>85 (AAA)</span><span>100</span></div>
+          </div>
+          <div class="tier-ladder">
+            <div class="tier-item t-aaa" id="etb-tier-card-aaa">
+              <div class="t-badge">AAA</div>
+              <div class="t-main"><span class="t-title">150% of Past Loan (Cap &#8377;50 L)<span class="active-pill">Current</span></span><span class="t-desc">Green Channel &bull; Fast-track &bull; Waived Field PD</span></div>
+              <div class="t-right"><span class="t-ltv">85% LTV</span><span class="t-band">85 &ndash; 100</span></div>
+            </div>
+            <div class="tier-item t-aa active-tier" id="etb-tier-card-aa">
+              <div class="t-badge">AA</div>
+              <div class="t-main"><span class="t-title">125% of Past Loan (Cap &#8377;35 L)<span class="active-pill">Current</span></span><span class="t-desc">Standard Pre-Approval &bull; Simplified KYC</span></div>
+              <div class="t-right"><span class="t-ltv">80% LTV</span><span class="t-band">70 &ndash; 84.9</span></div>
+            </div>
+            <div class="tier-item t-a" id="etb-tier-card-a">
+              <div class="t-badge">A</div>
+              <div class="t-main"><span class="t-title">100% of Past Loan (Cap &#8377;20 L)<span class="active-pill">Current</span></span><span class="t-desc">Conditional &bull; Underwriter Review Required</span></div>
+              <div class="t-right"><span class="t-ltv">75% LTV</span><span class="t-band">55 &ndash; 69.9</span></div>
+            </div>
+            <div class="tier-item t-below" id="etb-tier-card-below">
+              <div class="t-badge">Below A</div>
+              <div class="t-main"><span class="t-title">&#8377;0 (No Pre-Approval)<span class="active-pill">Current</span></span><span class="t-desc">Decline / Exception (SUFD, Write-off, Resold, NPA &gt;365d)</span></div>
+              <div class="t-right"><span class="t-ltv">Manual</span><span class="t-band">&lt; 55 / KO</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card matrix-card">
+      <div class="card-title"><span>3. ETB Complete Picklist Scoring Guide (Reference)</span></div>
+      <table>
+        <thead><tr><th>Pillar</th><th>Sub-Parameter</th><th>Weight</th><th>Picklist Options &amp; Raw Score (0&ndash;100 Scale)</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="3"><strong>1. Relationship &amp; CLTV (40%)</strong></td><td><strong>1a. Relationship Vintage</strong></td><td><strong>10%</strong></td><td>&ge; 4 yrs: <strong>100</strong> | &ge; 3 yrs: <strong>80</strong> | &ge; 2 yrs: <strong>60</strong> | &ge; 1 yr: <strong>40</strong> | &lt; 1 yr: <strong>20</strong></td></tr>
+          <tr><td><strong>1b. Closed &amp; Active Contracts</strong></td><td><strong>10%</strong></td><td>&ge; 3 (&ge; 2 closed): <strong>100</strong> | 2 (1 closed): <strong>75</strong> | 1 active (&ge; 6 EMIs): <strong>50</strong> | 1 new: <strong>25</strong></td></tr>
+          <tr><td><strong>1c. Customer Lifetime Value (CLTV)</strong></td><td><strong>20%</strong></td><td>&gt; &#8377;3L / &gt; &#8377;40L: <strong>100</strong> | &#8377;1.5L&ndash;3L: <strong>75</strong> | &#8377;50K&ndash;1.5L: <strong>50</strong> | &lt; &#8377;50K: <strong>25</strong></td></tr>
+          <tr><td><strong>2. Repayment Behavior (30%)</strong></td><td><strong>SMA / NPA Bucket</strong></td><td><strong>30%</strong></td><td>ODC / SMA-0: <strong>100</strong> | SMA-1: <strong>75</strong> | SMA-2: <strong>50</strong> | NPA &le; 180d: <strong>20</strong> | &gt; 180d: <strong>0</strong></td></tr>
+          <tr><td rowspan="2"><strong>3. Profile &amp; Fleet (20%)</strong></td><td><strong>3a. Customer Profile (Bureau &amp; KYC)</strong></td><td><strong>10%</strong></td><td>CIBIL &ge; 750 &amp; Clean KYC: <strong>100</strong> | 700&ndash;749: <strong>75</strong> | 650&ndash;699: <strong>50</strong> | &lt; 650: <strong>25</strong></td></tr>
+          <tr><td><strong>3b. Fleet Size &amp; Asset Mix</strong></td><td><strong>10%</strong></td><td>&ge; 3 CVs: <strong>100</strong> | 2 CVs: <strong>75</strong> | Single DCO CV: <strong>50</strong> | Aged / Single: <strong>25</strong></td></tr>
+          <tr><td><strong>4. Referral Behavior (10%)</strong></td><td><strong>Converted Referrals</strong></td><td><strong>10%</strong></td><td>&ge; 2 regular refs: <strong>100</strong> | 1 regular ref: <strong>70</strong> | Leads pending: <strong>40</strong> | None: <strong>0</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- TAB 2: NEW CUSTOMER (NTB) — PURE CUSTOMER RATING          -->
+  <!-- ========================================================= -->
+  <div class="tab-panel" id="panel-ntb">
+    <div class="grid">
+      <!-- Left: NTB Picklist Controls -->
+      <div class="card">
+        <div class="card-title">
+          <span>1. New Customer Rating Metrics (Pure Customer &mdash; Picklist)</span>
+        </div>
+
+        <div class="preset-bar">
+          <button class="preset-btn" onclick="applyNtbPreset('100', '100', '100', '100', '100', '100', false, false, false, false, false)">Preset: Prime Fleet (N-AAA)</button>
+          <button class="preset-btn" onclick="applyNtbPreset('75', '75', '75', '75', '75', '75', false, false, false, false, false)">Preset: SMA-1 Repeat (N-AA)</button>
+          <button class="preset-btn" onclick="applyNtbPreset('50', '50', '50', '50', '50', '75', false, false, false, false, false)">Preset: DCO / SMA-2 (N-A)</button>
+          <button class="preset-btn" onclick="applyNtbPreset('75', '100', '75', '75', '75', '75', true, false, false, false, false)">Preset: Bureau SUFD KO</button>
+          <button class="preset-btn" onclick="applyNtbPreset('50', '20', '50', '50', '50', '50', false, false, false, true, false)">Preset: 90+ DPD CV KO</button>
+        </div>
+
+        <div class="col-header-row">
+          <span>Parameter &amp; Picklist Value</span>
+          <span>Score (Raw / Wtd)</span>
+        </div>
+
+        <!-- 1a. Bureau Score -->
+        <div class="metric-row">
+          <div class="metric-input-col">
+            <label for="ntb-bureau">1a. Bureau Score (CIBIL / CRIF) <span class="weight-tag">15%</span></label>
+            <select id="ntb-bureau">
+              <option value="100">&ge; 750</option>
+              <option value="75" selected>700 &ndash; 749</option>
+              <option value="50">650 &ndash; 699</option>
+              <option value="25">&lt; 650 or Thin / Stressed File</option>
+            </select>
+          </div>
+          <div class="score-box">
+            <span class="raw-line" id="ntb-raw-bureau">75 pts</span>
+            <span class="wtd-line" id="ntb-wtd-bureau">11.3 / 15 wtd</span>
+          </div>
+        </div>
+
+        <!-- 1b. External CV / Auto Loan Track (ETB-style + Only PL + NTC) -->
+        <div class="metric-row">
+          <div class="metric-input-col">
+            <label for="ntb-track">1b. External CV / Auto Loan Track <span class="weight-tag">25%</span></label>
+            <select id="ntb-track">
+              <option value="100" selected>ODC / SMA-0 (0&ndash;30 DPD)</option>
+              <option value="75">SMA-1 (31&ndash;60 DPD)</option>
+              <option value="50">SMA-2 (61&ndash;90 DPD)</option>
+              <option value="20">NPA up to 180 Days (91&ndash;180 DPD)</option>
+              <option value="0">Rest / NPA &gt; 180 Days (181+ DPD)</option>
+              <option value="40">Only PL / Two-Wheeler / Gold Loan (Regular)</option>
+              <option value="25">NTC (New-to-Credit) / No Prior Track</option>
+            </select>
+          </div>
+          <div class="score-box">
+            <span class="raw-line" id="ntb-raw-track">100 pts</span>
+            <span class="wtd-line" id="ntb-wtd-track">25.0 / 25 wtd</span>
+          </div>
+        </div>
+
+        <!-- 2a. Operator Experience (Split from Fleet) -->
+        <div class="metric-row">
+          <div class="metric-input-col">
+            <label for="ntb-exp">2a. Operator Experience <span class="weight-tag">15%</span></label>
+            <select id="ntb-exp">
+              <option value="100">&gt; 5 Years Experience</option>
+              <option value="75" selected>3 &ndash; 5 Years Experience</option>
+              <option value="50">1 &ndash; 3 Years Experience</option>
+              <option value="25">&lt; 1 Year Experience (FTB)</option>
+            </select>
+          </div>
+          <div class="score-box">
+            <span class="raw-line" id="ntb-raw-exp">75 pts</span>
+            <span class="wtd-line" id="ntb-wtd-exp">11.3 / 15 wtd</span>
+          </div>
+        </div>
+
+        <!-- 2b. Fleet Size (Split from Experience) -->
+        <div class="metric-row">
+          <div class="metric-input-col">
+            <label for="ntb-fleet">2b. Fleet Size <span class="weight-tag">10%</span></label>
+            <select id="ntb-fleet">
+              <option value="100">&ge; 3 CVs (Fleet Owner)</option>
+              <option value="75" selected>2 CVs (Small Fleet)</option>
+              <option value="50">1 CV (Driver-cum-Owner)</option>
+              <option value="25">0 CVs (First-Time Buyer)</option>
+            </select>
+          </div>
+          <div class="score-box">
+            <span class="raw-line" id="ntb-raw-fleet">75 pts</span>
+            <span class="wtd-line" id="ntb-wtd-fleet">7.5 / 10 wtd</span>
+          </div>
+        </div>
+
+        <!-- 3. Sourcing Channel / Referral Quality -->
+        <div class="metric-row">
+          <div class="metric-input-col">
+            <label for="ntb-bank">3. Sourcing Channel / Referral Quality <span class="weight-tag">20%</span></label>
+            <select id="ntb-bank">
+              <option value="100">Referred by Existing AAA / AA Customer</option>
+              <option value="85">Employee Referral</option>
+              <option value="75" selected>Empanelled Channel Partner / Dealer (&gt; 2 Yrs Vintage)</option>
+              <option value="60">Referred by Existing A Rated Customer</option>
+              <option value="50">Direct Walk-in / Digital Lead / Organic Inquiry</option>
+              <option value="35">Referred by Existing Below A Rated Customer</option>
+              <option value="25">Unempanelled Broker / New Sub-DSA</option>
+            </select>
+          </div>
+          <div class="score-box">
+            <span class="raw-line" id="ntb-raw-bank">75 pts</span>
+            <span class="wtd-line" id="ntb-wtd-bank">15.0 / 20 wtd</span>
+          </div>
+        </div>
+
+        <!-- 4. Residence Stability (Co-Applicant / Guarantor Removed) -->
+        <div class="metric-row">
+          <div class="metric-input-col">
+            <label for="ntb-res">4. Residence Stability <span class="weight-tag">15%</span></label>
+            <select id="ntb-res">
+              <option value="100">Own House (&gt; 3 Years)</option>
+              <option value="75" selected>Own House (&le; 3 Years) / Stable Rented (&gt; 3 Years)</option>
+              <option value="50">Rented (1 &ndash; 3 Years)</option>
+              <option value="25">Recent Shift (&lt; 1 Year)</option>
+            </select>
+          </div>
+          <div class="score-box">
+            <span class="raw-line" id="ntb-raw-res">75 pts</span>
+            <span class="wtd-line" id="ntb-wtd-res">11.3 / 15 wtd</span>
+          </div>
+        </div>
+
+        <div class="exposure-section">
+          <div class="knockout-panel">
+            <div class="knockout-title">NTB Hard Knock-Out Triggers (Overrides Score &rarr; Decline)</div>
+            <div class="knockout-grid">
+              <label class="knockout-item"><input type="checkbox" id="ntb-ko-sufd"><span>Active SUFD / Wilful Default</span></label>
+              <label class="knockout-item"><input type="checkbox" id="ntb-ko-writeoff"><span>Write-off / Settled (Last 24&ndash;36M)</span></label>
+              <label class="knockout-item"><input type="checkbox" id="ntb-ko-resold"><span>Repossessed / Resold History</span></label>
+              <label class="knockout-item"><input type="checkbox" id="ntb-ko-npa90"><span>90+ DPD on Active CV Loan</span></label>
+              <label class="knockout-item" style="grid-column: 1 / -1;"><input type="checkbox" id="ntb-ko-fi"><span>Negative FI / KYC / RC / VAHAN Mismatch</span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: NTB Output -->
+      <div class="card">
+        <div class="card-title">
+          <span>2. NTB Rating Output &amp; Indicative Cap</span>
+        </div>
+
+        <div class="gauge-container">
+          <svg class="gauge-svg" viewBox="0 0 220 125">
+            <path d="M 20 110 A 90 90 0 0 1 200 110" fill="none" stroke="#e2e8f0" stroke-width="18" stroke-linecap="round"/>
+            <path id="ntb-gauge-arc" d="M 20 110 A 90 90 0 0 1 200 110" fill="none" stroke="#16a34a" stroke-width="18" stroke-linecap="round" stroke-dasharray="282.74" stroke-dashoffset="52.31"/>
+          </svg>
+          <div class="gauge-score-text">
+            <div class="score-big" id="ntb-out-score">81.3</div>
+            <div class="score-sub">OUT OF 100</div>
+          </div>
+        </div>
+
+        <div class="tier-banner tier-green" id="ntb-out-tier-banner">Tier N-AA &mdash; Moderate-Low Risk</div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Indicative Exposure Cap</div>
+            <div class="kpi-val" id="ntb-out-limit">Up to &#8377;15 L</div>
+            <div class="kpi-note" id="ntb-out-limit-rule">Subject to DSCR / ABB</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Indicative LTV Cap</div>
+            <div class="kpi-val" id="ntb-out-ltv">75%</div>
+            <div class="kpi-note" id="ntb-out-route">Standard UW (PD Required)</div>
+          </div>
+        </div>
+
+        <div class="card-title" style="font-size:0.9rem; margin-bottom:10px;">
+          <span>Weighted Score Breakdown (6 Parameters)</span>
+        </div>
+
+        <div class="bar-row"><div class="bar-meta"><span>Bureau Score (Max 15)</span><span id="ntb-bar-txt-bureau">11.3 / 15</span></div><div class="bar-track"><div class="bar-fill" id="ntb-bar-bureau" style="width:75%;"></div></div></div>
+        <div class="bar-row"><div class="bar-meta"><span>External CV / Auto Track (Max 25)</span><span id="ntb-bar-txt-track">25.0 / 25</span></div><div class="bar-track"><div class="bar-fill" id="ntb-bar-track" style="width:100%;"></div></div></div>
+        <div class="bar-row"><div class="bar-meta"><span>Operator Experience (Max 15)</span><span id="ntb-bar-txt-exp">11.3 / 15</span></div><div class="bar-track"><div class="bar-fill" id="ntb-bar-exp" style="width:75%;"></div></div></div>
+        <div class="bar-row"><div class="bar-meta"><span>Fleet Size (Max 10)</span><span id="ntb-bar-txt-fleet">7.5 / 10</span></div><div class="bar-track"><div class="bar-fill" id="ntb-bar-fleet" style="width:75%;"></div></div></div>
+        <div class="bar-row"><div class="bar-meta"><span>Sourcing Channel / Referral (Max 20)</span><span id="ntb-bar-txt-bank">15.0 / 20</span></div><div class="bar-track"><div class="bar-fill" id="ntb-bar-bank" style="width:75%;"></div></div></div>
+        <div class="bar-row"><div class="bar-meta"><span>Residence Stability (Max 15)</span><span id="ntb-bar-txt-res">11.3 / 15</span></div><div class="bar-track"><div class="bar-fill" id="ntb-bar-res" style="width:75%;"></div></div></div>
+
+        <div class="remarks-box" id="ntb-out-remarks">
+          <strong>Automated Underwriting Remark:</strong> Eligible for standard underwriting up to &#8377;15 Lakhs (personal discussion required).
+        </div>
+
+        <div class="tier-policy-section">
+          <div class="tier-policy-header">
+            <span>NTB Tiering Policy &amp; Exposure Caps</span>
+            <small>Auto-highlighted</small>
+          </div>
+          <div class="spectrum-wrap">
+            <div class="spectrum-bar">
+              <div class="seg-below"></div><div class="seg-a"></div><div class="seg-aa"></div><div class="seg-aaa"></div>
+            </div>
+            <div class="spectrum-marker" id="ntb-spectrum-marker" style="left:81.3%;"></div>
+            <div class="spectrum-labels"><span>0</span><span>55 (N-A)</span><span>70 (N-AA)</span><span>85 (N-AAA)</span><span>100</span></div>
+          </div>
+          <div class="tier-ladder">
+            <div class="tier-item t-aaa" id="ntb-tier-card-aaa">
+              <div class="t-badge">N-AAA</div>
+              <div class="t-main"><span class="t-title">Up to &#8377;25 L Exposure<span class="active-pill">Current</span></span><span class="t-desc">Priority / Fast-track Branch + Regional Credit</span></div>
+              <div class="t-right"><span class="t-ltv">80% LTV</span><span class="t-band">85 &ndash; 100</span></div>
+            </div>
+            <div class="tier-item t-aa active-tier" id="ntb-tier-card-aa">
+              <div class="t-badge">N-AA</div>
+              <div class="t-main"><span class="t-title">Up to &#8377;15 L Exposure<span class="active-pill">Current</span></span><span class="t-desc">Standard Underwriting &bull; PD Required</span></div>
+              <div class="t-right"><span class="t-ltv">75% LTV</span><span class="t-band">70 &ndash; 84.9</span></div>
+            </div>
+            <div class="tier-item t-a" id="ntb-tier-card-a">
+              <div class="t-badge">N-A</div>
+              <div class="t-main"><span class="t-title">Up to &#8377;10 L Exposure<span class="active-pill">Current</span></span><span class="t-desc">Conditional &bull; Senior Credit / Risk Review</span></div>
+              <div class="t-right"><span class="t-ltv">70% LTV</span><span class="t-band">55 &ndash; 69.9</span></div>
+            </div>
+            <div class="tier-item t-below" id="ntb-tier-card-below">
+              <div class="t-badge">Below A</div>
+              <div class="t-main"><span class="t-title">Decline<span class="active-pill">Current</span></span><span class="t-desc">Decline or route with hard collateral</span></div>
+              <div class="t-right"><span class="t-ltv">&mdash;</span><span class="t-band">&lt; 55 / KO</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card matrix-card">
+      <div class="card-title"><span>3. NTB Complete Picklist Scoring Guide (Reference &mdash; Pure Customer Rating)</span></div>
+      <table>
+        <thead><tr><th>Pillar</th><th>Sub-Parameter</th><th>Weight</th><th>Picklist Options &amp; Raw Score (0&ndash;100 Scale)</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="2"><strong>1. External Credit Track (40%)</strong></td><td><strong>1a. Bureau Score (CIBIL / CRIF)</strong></td><td><strong>15%</strong></td><td>&ge; 750: <strong>100</strong> | 700&ndash;749: <strong>75</strong> | 650&ndash;699: <strong>50</strong> | &lt; 650: <strong>25</strong></td></tr>
+          <tr><td><strong>1b. External CV / Auto Track</strong></td><td><strong>25%</strong></td><td>ODC/SMA-0: <strong>100</strong> | SMA-1: <strong>75</strong> | SMA-2: <strong>50</strong> | NPA &le;180d: <strong>20</strong> | &gt;180d: <strong>0</strong> | Only PL/2W/GL: <strong>40</strong> | NTC: <strong>25</strong></td></tr>
+          <tr><td rowspan="2"><strong>2. Operator &amp; Fleet (25%)</strong></td><td><strong>2a. Operator Experience</strong></td><td><strong>15%</strong></td><td>&gt; 5 yrs: <strong>100</strong> | 3&ndash;5 yrs: <strong>75</strong> | 1&ndash;3 yrs: <strong>50</strong> | &lt; 1 yr (FTB): <strong>25</strong></td></tr>
+          <tr><td><strong>2b. Fleet Size</strong></td><td><strong>10%</strong></td><td>&ge; 3 CVs: <strong>100</strong> | 2 CVs: <strong>75</strong> | 1 CV (DCO): <strong>50</strong> | 0 CVs (FTB): <strong>25</strong></td></tr>
+          <tr><td><strong>3. Sourcing Channel (20%)</strong></td><td><strong>3. Sourcing Channel / Referral Quality</strong></td><td><strong>20%</strong></td><td>AAA/AA Customer Ref: <strong>100</strong> | Employee Ref: <strong>85</strong> | Empanelled CP/Dealer (&gt;2y): <strong>75</strong> | A-Rated Customer Ref: <strong>60</strong> | Direct/Digital: <strong>50</strong> | Below A Customer Ref: <strong>35</strong> | Unempanelled Broker: <strong>25</strong></td></tr>
+          <tr><td><strong>4. Stability (15%)</strong></td><td><strong>4. Residence Stability</strong></td><td><strong>15%</strong></td><td>Own (&gt; 3 yrs): <strong>100</strong> | Own (&le; 3 yrs) / Rent (&gt; 3 yrs): <strong>75</strong> | Rent (1&ndash;3 yrs): <strong>50</strong> | &lt; 1 yr: <strong>25</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  const ARC_LEN = Math.PI * 90;
+
+  function switchTab(tab) {
+    document.getElementById('btn-tab-etb').classList.toggle('active', tab === 'etb');
+    document.getElementById('btn-tab-ntb').classList.toggle('active', tab === 'ntb');
+    document.getElementById('panel-etb').classList.toggle('active', tab === 'etb');
+    document.getElementById('panel-ntb').classList.toggle('active', tab === 'ntb');
+
+    const formula = document.getElementById('header-formula');
+    if (tab === 'etb') {
+      formula.textContent = 'ETB: Vintage (10%) + Contracts (10%) + CLTV (20%) + Repayment (30%) + Profile (10%) + Fleet (10%) + Referral (10%)';
+    } else {
+      formula.textContent = 'NTB: Bureau (15%) + CV Track (25%) + Experience (15%) + Fleet (10%) + Sourcing Channel (20%) + Residence (15%)';
+    }
+  }
+
+  // ---- ETB LOGIC ----
+  const etbEls = {
+    vintage: document.getElementById('etb-vintage'),
+    contracts: document.getElementById('etb-contracts'),
+    cltv: document.getElementById('etb-cltv'),
+    repayment: document.getElementById('etb-repayment'),
+    profile: document.getElementById('etb-profile'),
+    fleet: document.getElementById('etb-fleet'),
+    referral: document.getElementById('etb-referral'),
+    pastLoan: document.getElementById('etb-pastloan'),
+    koSufd: document.getElementById('etb-ko-sufd'),
+    koWriteoff: document.getElementById('etb-ko-writeoff'),
+    koResold: document.getElementById('etb-ko-resold'),
+    koNpa365: document.getElementById('etb-ko-npa365')
+  };
+
+  function applyEtbPreset(v, con, c, r, p, fl, ref, loan, sufd, wo, resold, npa365) {
+    etbEls.vintage.value = v;
+    etbEls.contracts.value = con;
+    etbEls.cltv.value = c;
+    etbEls.repayment.value = r;
+    etbEls.profile.value = p;
+    etbEls.fleet.value = fl;
+    etbEls.referral.value = ref;
+    etbEls.pastLoan.value = loan;
+    etbEls.koSufd.checked = sufd;
+    etbEls.koWriteoff.checked = wo;
+    etbEls.koResold.checked = resold;
+    etbEls.koNpa365.checked = npa365;
+    calcEtb();
+  }
+
+  function calcEtb() {
+    const v = parseFloat(etbEls.vintage.value) || 0;
+    const con = parseFloat(etbEls.contracts.value) || 0;
+    const c = parseFloat(etbEls.cltv.value) || 0;
+    const r = parseFloat(etbEls.repayment.value) || 0;
+    const p = parseFloat(etbEls.profile.value) || 0;
+    const fl = parseFloat(etbEls.fleet.value) || 0;
+    const ref = parseFloat(etbEls.referral.value) || 0;
+    const pastLoan = Math.max(0, parseFloat(etbEls.pastLoan.value) || 0);
+
+    const kos = [];
+    if (etbEls.koSufd.checked) kos.push("SUFD");
+    if (etbEls.koWriteoff.checked) kos.push("Write-off");
+    if (etbEls.koResold.checked) kos.push("Resold");
+    if (etbEls.koNpa365.checked) kos.push("NPA > 365 Days");
+    const hasKO = kos.length > 0;
+
+    const wV = v * 0.10, wCon = con * 0.10, wC = c * 0.20, wR = r * 0.30, wP = p * 0.10, wFl = fl * 0.10, wRef = ref * 0.10;
+    const total = wV + wCon + wC + wR + wP + wFl + wRef;
+
+    const setEtbRow = (id, raw, wtd, max) => {
+      document.getElementById(`etb-raw-${id}`).textContent = `${raw} pts`;
+      document.getElementById(`etb-wtd-${id}`).textContent = `${wtd.toFixed(1)} / ${max} wtd`;
+      document.getElementById(`etb-bar-${id}`).style.width = `${raw}%`;
+      document.getElementById(`etb-bar-txt-${id}`).textContent = `${wtd.toFixed(1)} / ${max}`;
+    };
+    setEtbRow('vintage', v, wV, 10);
+    setEtbRow('contracts', con, wCon, 10);
+    setEtbRow('cltv', c, wC, 20);
+    setEtbRow('repayment', r, wR, 30);
+    setEtbRow('profile', p, wP, 10);
+    setEtbRow('fleet', fl, wFl, 10);
+    setEtbRow('referral', ref, wRef, 10);
+
+    let tier, status, cls, colorHex, mult, cap, ltv, route, remark;
+    if (hasKO) {
+      const reasons = kos.join(", ");
+      tier = "Below A (Knock-out)"; status = `Hard Stop — ${reasons}`; cls = "tier-red"; colorHex = "#dc2626";
+      mult = 0; cap = 0; ltv = "Not Eligible"; route = "Decline / Policy Exception";
+      remark = `Hard knock-out triggered by: ${reasons}. Regardless of raw score (${total.toFixed(1)}), pre-approved limit is overridden to ₹0.`;
+    } else if (total >= 85) {
+      tier = "AAA"; status = "Low Risk"; cls = "tier-green"; colorHex = "#16a34a";
+      mult = 1.50; cap = 50; ltv = "Up to 85%"; route = "Green Channel / Fast-track";
+      remark = `Eligible for Green Channel fast-track pre-approval up to ₹${Math.min(pastLoan * mult, cap).toFixed(1)} Lakhs with waived field PD (subject to 6+ EMIs cleared on active loan).`;
+    } else if (total >= 70) {
+      tier = "AA"; status = "Moderate-Low Risk"; cls = "tier-green"; colorHex = "#16a34a";
+      mult = 1.25; cap = 35; ltv = "Up to 80%"; route = "Simplified KYC Refresh";
+      remark = `Eligible for standard pre-approval up to ₹${Math.min(pastLoan * mult, cap).toFixed(1)} Lakhs with simplified KYC refresh (subject to 6+ EMIs cleared on active loan).`;
+    } else if (total >= 55) {
+      tier = "A"; status = "Watch / Standard Risk"; cls = "tier-yellow"; colorHex = "#d97706";
+      mult = 1.00; cap = 20; ltv = "Up to 75%"; route = "Underwriter Review Required";
+      remark = `Conditional pre-approval up to ₹${Math.min(pastLoan * mult, cap).toFixed(1)} Lakhs. Route to credit underwriter for manual review.`;
+    } else {
+      tier = "Below A"; status = "High Risk"; cls = "tier-red"; colorHex = "#dc2626";
+      mult = 0; cap = 0; ltv = "Manual only"; route = "Decline / Regular UW";
+      remark = `Score (${total.toFixed(1)}) is below the 55-point threshold. No pre-approved limit offered; route to regular underwriting.`;
+    }
+
+    const limitVal = hasKO ? 0 : Math.min(pastLoan * mult, cap);
+    document.getElementById('etb-out-score').textContent = total.toFixed(1);
+    document.getElementById('etb-out-score').style.color = colorHex;
+    const arc = document.getElementById('etb-gauge-arc');
+    arc.style.stroke = colorHex;
+    arc.style.strokeDashoffset = (ARC_LEN * (1 - total / 100)).toFixed(2);
+
+    const banner = document.getElementById('etb-out-tier-banner');
+    banner.className = `tier-banner ${cls}`;
+    banner.textContent = `Tier ${tier} — ${status}`;
+
+    document.getElementById('etb-out-limit').textContent = `₹${limitVal.toFixed(1)} L`;
+    document.getElementById('etb-out-limit-rule').textContent = mult > 0 ? `${(mult * 100).toFixed(0)}% of ₹${pastLoan.toFixed(1)} L (Cap: ₹${cap} L)` : `No pre-approval eligible`;
+    document.getElementById('etb-out-ltv').textContent = ltv;
+    document.getElementById('etb-out-route').textContent = route;
+    document.getElementById('etb-out-remarks').innerHTML = `<strong>Automated Underwriting Remark:</strong> ${remark}`;
+
+    document.getElementById('etb-spectrum-marker').style.left = `${hasKO ? 4 : Math.min(99, Math.max(1, total))}%`;
+    ['aaa', 'aa', 'a', 'below'].forEach(k => document.getElementById(`etb-tier-card-${k}`).classList.remove('active-tier'));
+    if (hasKO || total < 55) document.getElementById('etb-tier-card-below').classList.add('active-tier');
+    else if (total >= 85) document.getElementById('etb-tier-card-aaa').classList.add('active-tier');
+    else if (total >= 70) document.getElementById('etb-tier-card-aa').classList.add('active-tier');
+    else document.getElementById('etb-tier-card-a').classList.add('active-tier');
+  }
+
+  Object.values(etbEls).forEach(el => {
+    el.addEventListener('input', calcEtb);
+    el.addEventListener('change', calcEtb);
+  });
+
+  // ---- NTB LOGIC ----
+  const ntbEls = {
+    bureau: document.getElementById('ntb-bureau'),
+    track: document.getElementById('ntb-track'),
+    exp: document.getElementById('ntb-exp'),
+    fleet: document.getElementById('ntb-fleet'),
+    bank: document.getElementById('ntb-bank'),
+    res: document.getElementById('ntb-res'),
+    koSufd: document.getElementById('ntb-ko-sufd'),
+    koWriteoff: document.getElementById('ntb-ko-writeoff'),
+    koResold: document.getElementById('ntb-ko-resold'),
+    koNpa90: document.getElementById('ntb-ko-npa90'),
+    koFi: document.getElementById('ntb-ko-fi')
+  };
+
+  function applyNtbPreset(b, tr, ex, fl, bk, rs, sufd, wo, resold, npa90, fi) {
+    ntbEls.bureau.value = b;
+    ntbEls.track.value = tr;
+    ntbEls.exp.value = ex;
+    ntbEls.fleet.value = fl;
+    ntbEls.bank.value = bk;
+    ntbEls.res.value = rs;
+    ntbEls.koSufd.checked = sufd;
+    ntbEls.koWriteoff.checked = wo;
+    ntbEls.koResold.checked = resold;
+    ntbEls.koNpa90.checked = npa90;
+    ntbEls.koFi.checked = fi;
+    calcNtb();
+  }
+
+  function calcNtb() {
+    const b = parseFloat(ntbEls.bureau.value) || 0;
+    const tr = parseFloat(ntbEls.track.value) || 0;
+    const ex = parseFloat(ntbEls.exp.value) || 0;
+    const fl = parseFloat(ntbEls.fleet.value) || 0;
+    const bk = parseFloat(ntbEls.bank.value) || 0;
+    const rs = parseFloat(ntbEls.res.value) || 0;
+
+    const kos = [];
+    if (ntbEls.koSufd.checked) kos.push("SUFD / Wilful Default");
+    if (ntbEls.koWriteoff.checked) kos.push("Write-off / Settled");
+    if (ntbEls.koResold.checked) kos.push("Repossessed / Resold");
+    if (ntbEls.koNpa90.checked) kos.push("90+ DPD Active CV Loan");
+    if (ntbEls.koFi.checked) kos.push("Negative FI / KYC Mismatch");
+    const hasKO = kos.length > 0;
+
+    const wB = b * 0.15, wTr = tr * 0.25, wEx = ex * 0.15, wFl = fl * 0.10, wBk = bk * 0.20, wRs = rs * 0.15;
+    const total = wB + wTr + wEx + wFl + wBk + wRs;
+
+    const setNtbRow = (id, raw, wtd, max) => {
+      document.getElementById(`ntb-raw-${id}`).textContent = `${raw} pts`;
+      document.getElementById(`ntb-wtd-${id}`).textContent = `${wtd.toFixed(1)} / ${max} wtd`;
+      document.getElementById(`ntb-bar-${id}`).style.width = `${raw}%`;
+      document.getElementById(`ntb-bar-txt-${id}`).textContent = `${wtd.toFixed(1)} / ${max}`;
+    };
+    setNtbRow('bureau', b, wB, 15);
+    setNtbRow('track', tr, wTr, 25);
+    setNtbRow('exp', ex, wEx, 15);
+    setNtbRow('fleet', fl, wFl, 10);
+    setNtbRow('bank', bk, wBk, 20);
+    setNtbRow('res', rs, wRs, 15);
+
+    let tier, status, cls, colorHex, limitTxt, ruleTxt, ltv, route, remark;
+    if (hasKO) {
+      const reasons = kos.join(", ");
+      tier = "Below A (Knock-out)"; status = `Hard Stop — ${reasons}`; cls = "tier-red"; colorHex = "#dc2626";
+      limitTxt = "Decline"; ruleTxt = "Knock-out override"; ltv = "—"; route = "Decline / Policy Exception";
+      remark = `Hard knock-out triggered by: ${reasons}. Regardless of raw score (${total.toFixed(1)}), application is flagged for decline.`;
+    } else if (total >= 85) {
+      tier = "N-AAA"; status = "Low Risk (Prime NTB)"; cls = "tier-green"; colorHex = "#16a34a";
+      limitTxt = "Up to ₹25 L"; ruleTxt = "Subject to DSCR / ABB"; ltv = "Up to 80%"; route = "Priority Branch + Regional Credit";
+      remark = `Strong NTB customer profile. Eligible for priority underwriting up to ₹25 Lakhs (indicative 80% LTV ceiling at deal level).`;
+    } else if (total >= 70) {
+      tier = "N-AA"; status = "Moderate-Low Risk"; cls = "tier-green"; colorHex = "#16a34a";
+      limitTxt = "Up to ₹15 L"; ruleTxt = "Subject to DSCR / ABB"; ltv = "Up to 75%"; route = "Standard UW (PD Required)";
+      remark = `Eligible for standard underwriting up to ₹15 Lakhs with personal discussion (PD) required.`;
+    } else if (total >= 55) {
+      tier = "N-A"; status = "Watch / Conditional"; cls = "tier-yellow"; colorHex = "#d97706";
+      limitTxt = "Up to ₹10 L"; ruleTxt = "Conditional review"; ltv = "Up to 70%"; route = "Senior Credit / Risk Review";
+      remark = `Conditional NTB rating. Route to Senior Credit / Risk for review, capped at ₹10 Lakhs.`;
+    } else {
+      tier = "Below A"; status = "High Risk"; cls = "tier-red"; colorHex = "#dc2626";
+      limitTxt = "Decline"; ruleTxt = "Below 55 threshold"; ltv = "—"; route = "Decline / Hard Collateral";
+      remark = `Score (${total.toFixed(1)}) is below the 55-point threshold. Decline or route only with hard collateral exception.`;
+    }
+
+    document.getElementById('ntb-out-score').textContent = total.toFixed(1);
+    document.getElementById('ntb-out-score').style.color = colorHex;
+    const arc = document.getElementById('ntb-gauge-arc');
+    arc.style.stroke = colorHex;
+    arc.style.strokeDashoffset = (ARC_LEN * (1 - total / 100)).toFixed(2);
+
+    const banner = document.getElementById('ntb-out-tier-banner');
+    banner.className = `tier-banner ${cls}`;
+    banner.textContent = `Tier ${tier} — ${status}`;
+
+    document.getElementById('ntb-out-limit').textContent = limitTxt;
+    document.getElementById('ntb-out-limit-rule').textContent = ruleTxt;
+    document.getElementById('ntb-out-ltv').textContent = ltv;
+    document.getElementById('ntb-out-route').textContent = route;
+    document.getElementById('ntb-out-remarks').innerHTML = `<strong>Automated Underwriting Remark:</strong> ${remark}`;
+
+    document.getElementById('ntb-spectrum-marker').style.left = `${hasKO ? 4 : Math.min(99, Math.max(1, total))}%`;
+    ['aaa', 'aa', 'a', 'below'].forEach(k => document.getElementById(`ntb-tier-card-${k}`).classList.remove('active-tier'));
+    if (hasKO || total < 55) document.getElementById('ntb-tier-card-below').classList.add('active-tier');
+    else if (total >= 85) document.getElementById('ntb-tier-card-aaa').classList.add('active-tier');
+    else if (total >= 70) document.getElementById('ntb-tier-card-aa').classList.add('active-tier');
+    else document.getElementById('ntb-tier-card-a').classList.add('active-tier');
+  }
+
+  Object.values(ntbEls).forEach(el => {
+    el.addEventListener('input', calcNtb);
+    el.addEventListener('change', calcNtb);
+  });
+
+  // Init both tabs
+  calcEtb();
+  calcNtb();
+</script>
+</body>
+</html>
