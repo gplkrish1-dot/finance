@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Used CV Customer Rating Simulator — ETB &amp; NTB (v13)</title>
+<title>Used CV Customer Rating Simulator — ETB &amp; NTB (v15)</title>
 <style>
   :root {
     --bg: #f4f6f9;
@@ -713,6 +713,54 @@
     font-weight: 700;
   }
 
+
+  /* Collapsible Pillar Headings */
+  .pillar-subhdr {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.15s ease;
+  }
+  .pillar-subhdr:hover {
+    background: #dbeafe;
+  }
+  .pillar-toggle-btn {
+    background: #ffffff;
+    color: var(--primary);
+    border: 1px solid #bfdbfe;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1.2;
+  }
+  .pillar-content {
+    display: block;
+  }
+  .pillar-content.collapsed {
+    display: none;
+  }
+  .expand-all-bar {
+    display: flex;
+    gap: 6px;
+  }
+  .expand-all-btn {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: var(--primary);
+    padding: 4px 9px;
+    border-radius: 5px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .expand-all-btn:hover {
+    background: #e2e8f0;
+  }
+
 </style>
 </head>
 <body>
@@ -743,15 +791,19 @@
       <div class="card">
         <div class="card-title">
           <span>1. Existing Customer Rating Metrics (ETB &mdash; Picklist)</span>
+          <div class="expand-all-bar">
+            <button type="button" class="expand-all-btn" onclick="setAllPillars('etb', true)">Expand All</button>
+            <button type="button" class="expand-all-btn" onclick="setAllPillars('etb', false)">Collapse All</button>
+          </div>
         </div>
 
         <div class="preset-bar">
           <button class="preset-btn" onclick="applyEtbPreset('100','100','100','100','100','100','100','100','100','100',20,false,false,false,false,false)">Preset: Prime (AAA)</button>
           <button class="preset-btn" onclick="applyEtbPreset('80','100','100','100','NA','75','NA','100','75','70',15,false,false,false,false,false)">Preset: Very Good + NA (AA)</button>
-          <button class="preset-btn" onclick="applyEtbPreset('60','75','75','75','75','75','75','70','50','40',12,false,false,false,false,false)">Preset: Good (A)</button>
+          <button class="preset-btn" onclick="applyEtbPreset('60','75','75','75','75','75','75','80','50','40',12,false,false,false,false,false)">Preset: Good (A)</button>
           <button class="preset-btn" onclick="applyEtbPreset('40','50','50','50','NA','50','NA','40','25','0',10,false,false,false,false,false)">Preset: Elevated (BB)</button>
           <button class="preset-btn" onclick="applyEtbPreset('80','75','100','100','100','75','100','100','75','70',15,false,false,true,false,false)">Preset: Repo KO</button>
-          <button class="preset-btn" onclick="applyEtbPreset('80','75','20','75','NA','75','NA','70','50','40',15,false,false,false,false,true)">Preset: NPA &gt;180 KO</button>
+          <button class="preset-btn" onclick="applyEtbPreset('80','75','20','75','NA','75','NA','80','50','40',15,false,false,false,false,true)">Preset: NPA &gt;180 KO</button>
         </div>
 
         <div class="col-header-row">
@@ -759,7 +811,8 @@
           <span>Score (Raw / Wtd)</span>
         </div>
 
-        <div class="pillar-subhdr">Customer Relationship &mdash; 20%</div>
+        <div class="pillar-subhdr" onclick="togglePillar('etb-p1')"><span>Customer Relationship &mdash; 20%</span><button type="button" class="pillar-toggle-btn" id="btn-etb-p1">Collapse &minus;</button></div>
+        <div class="pillar-content" id="etb-p1">
 
         <div class="metric-row">
           <div class="metric-input-col">
@@ -788,7 +841,10 @@
           <div class="score-box"><span class="raw-line" id="etb-raw-cycle">75 pts</span><span class="wtd-line" id="etb-wtd-cycle">7.5 / 10 wtd</span></div>
         </div>
 
-        <div class="pillar-subhdr">Repayment Behaviour &mdash; 40% (NA weight shifts to Live A/c Repayment)</div>
+        </div>
+
+        <div class="pillar-subhdr" onclick="togglePillar('etb-p2')"><span>Repayment Behaviour &mdash; 40% (NA weight shifts to Live A/c Repayment)</span><button type="button" class="pillar-toggle-btn" id="btn-etb-p2">Collapse &minus;</button></div>
+        <div class="pillar-content" id="etb-p2">
 
         <div class="metric-row">
           <div class="metric-input-col">
@@ -862,15 +918,20 @@
           <div class="score-box"><span class="raw-line" id="etb-raw-closed">100 pts</span><span class="wtd-line" id="etb-wtd-closed">5.0 / 5 wtd</span></div>
         </div>
 
-        <div class="pillar-subhdr">CLTV &ndash; Realised Yield &mdash; 30%</div>
+        </div>
+
+        <div class="pillar-subhdr" onclick="togglePillar('etb-p3')"><span>CLTV &ndash; Realised Yield &mdash; 30%</span><button type="button" class="pillar-toggle-btn" id="btn-etb-p3">Collapse &minus;</button></div>
+        <div class="pillar-content" id="etb-p3">
 
         <div class="metric-row">
           <div class="metric-input-col">
             <label for="etb-cirr">CIRR Vs EIRR <span class="weight-tag" id="etb-effwt-cirr">Eff: 20%</span></label>
             <select id="etb-cirr">
-              <option value="100" selected>EIRR &gt; CIRR</option>
-              <option value="70">EIRR &lt; CIRR (&lt;= 3%)</option>
-              <option value="30">EIRR &lt; CIRR (&gt; 3%)</option>
+              <option value="100" selected>EIRR &gt; CIRR (&gt;0.5%)</option>
+              <option value="80">EIRR &gt; CIRR (&gt;=0%)</option>
+              <option value="40">EIRR &lt; CIRR (&lt;=-1%)</option>
+              <option value="20">EIRR &lt; CIRR (&lt; -3%)</option>
+              <option value="0">EIRR &lt; CIRR (&gt; -3%)</option>
               <option value="NA">NA (Reallocate inside CLTV)</option>
             </select>
           </div>
@@ -891,7 +952,10 @@
           <div class="score-box"><span class="raw-line" id="etb-raw-ahc">75 pts</span><span class="wtd-line" id="etb-wtd-ahc">7.5 / 10 wtd</span></div>
         </div>
 
-        <div class="pillar-subhdr">Referral Behaviour &mdash; 10%</div>
+        </div>
+
+        <div class="pillar-subhdr" onclick="togglePillar('etb-p4')"><span>Referral Behaviour &mdash; 10%</span><button type="button" class="pillar-toggle-btn" id="btn-etb-p4">Collapse &minus;</button></div>
+        <div class="pillar-content" id="etb-p4">
 
         <div class="metric-row">
           <div class="metric-input-col">
@@ -904,6 +968,8 @@
             </select>
           </div>
           <div class="score-box"><span class="raw-line" id="etb-raw-referral">70 pts</span><span class="wtd-line" id="etb-wtd-referral">7.0 / 10 wtd</span></div>
+        </div>
+
         </div>
 
         <div class="exposure-section">
@@ -1623,6 +1689,32 @@
     el.addEventListener('input', calcNtb);
     el.addEventListener('change', calcNtb);
   });
+
+
+  // ---- COLLAPSE / EXPAND PILLAR HEADINGS ----
+  function togglePillar(id) {
+    const content = document.getElementById(id);
+    const btn = document.getElementById('btn-' + id);
+    if (!content || !btn) return;
+    const isCollapsed = content.classList.toggle('collapsed');
+    btn.innerHTML = isCollapsed ? 'Expand +' : 'Collapse &minus;';
+  }
+
+  function setAllPillars(prefix, expand) {
+    const ids = prefix === 'etb' ? ['etb-p1', 'etb-p2', 'etb-p3', 'etb-p4'] : [];
+    ids.forEach(id => {
+      const content = document.getElementById(id);
+      const btn = document.getElementById('btn-' + id);
+      if (!content || !btn) return;
+      if (expand) {
+        content.classList.remove('collapsed');
+        btn.innerHTML = 'Collapse &minus;';
+      } else {
+        content.classList.add('collapsed');
+        btn.innerHTML = 'Expand +';
+      }
+    });
+  }
 
   // Init both tabs
   calcEtb();
